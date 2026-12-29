@@ -29,13 +29,13 @@ New team members hit this during onboarding, and engineering teams lose hours to
 Run instantly in any repository without installing:
 
 ```bash
-npx devdoc
+npx --package @itskapri/devdoc devdoc
 ```
 
 Or install globally:
 
 ```bash
-npm install -g devdoc
+npm install -g @itskapri/devdoc
 # Then run anywhere:
 devdoc
 ```
@@ -146,7 +146,7 @@ Repositories can configure custom checks, ignore irrelevant checks, and define r
   Results:   ✔ 2 passed  •  ⚠ 0 warnings  •  ✖ 4 failures  •  ○ 7 skipped
   Total:     13 checks completed in 1.42s
 
-  👉 To automatically review and apply recommended fixes, run:  npx devdoc fix 
+  👉 To automatically review and apply recommended fixes, run:  npx --package @itskapri/devdoc devdoc fix 
 ╚═════════════════════════════════════════════════════════════════════════════╝
 ```
 
@@ -247,7 +247,7 @@ Place a `.doctorrc` or `doctor.config.json` in your repository root to configure
 You can also use Dev Doctor programmatically in Node.js / TypeScript:
 
 ```typescript
-import { DoctorEngine, TerminalRenderer, MarkdownRenderer } from 'devdoc';
+import { DoctorEngine, TerminalRenderer, MarkdownRenderer } from '@itskapri/devdoc';
 
 const engine = new DoctorEngine({ cwd: process.cwd() });
 const report = await engine.run();
