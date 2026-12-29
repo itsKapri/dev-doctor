@@ -1,4 +1,4 @@
-# 🩺 Dev Environment Doctor (`dev-doctor`)
+# 🩺 Dev Environment Doctor (`devdoc`)
 
 > A cross-platform CLI that diagnoses why a repository won't run on a developer's machine, explains the root cause in plain language, and optionally guides automated fixes.
 
@@ -29,17 +29,15 @@ New team members hit this during onboarding, and engineering teams lose hours to
 Run instantly in any repository without installing:
 
 ```bash
-npx --package @itskapri/dev-doctor dev-doctor
+npx devdoc
 ```
 
 Or install globally:
 
 ```bash
-npm install -g @itskapri/dev-doctor
+npm install -g devdoc
 # Then run anywhere:
-dev-doctor
-# or
-doctor
+devdoc
 ```
 
 ---
@@ -148,7 +146,7 @@ Repositories can configure custom checks, ignore irrelevant checks, and define r
   Results:   ✔ 2 passed  •  ⚠ 0 warnings  •  ✖ 4 failures  •  ○ 7 skipped
   Total:     13 checks completed in 1.42s
 
-  👉 To automatically review and apply recommended fixes, run:  npx --package @itskapri/dev-doctor dev-doctor fix 
+  👉 To automatically review and apply recommended fixes, run:  npx devdoc fix 
 ╚═════════════════════════════════════════════════════════════════════════════╝
 ```
 
@@ -156,49 +154,49 @@ Repositories can configure custom checks, ignore irrelevant checks, and define r
 
 ## 🛠 CLI Commands & Usage
 
-### 1. `dev-doctor` / `dev-doctor doctor`
+### 1. `devdoc` / `devdoc doctor`
 Run full diagnostic scan on the repository.
 
 ```bash
 # Run in current directory
-dev-doctor
+devdoc
 
 # Run in a specific repository path
-dev-doctor --cwd /path/to/other/repo
+devdoc --cwd /path/to/other/repo
 
 # Output formats
-dev-doctor --json                     # Machine-readable JSON
-dev-doctor --markdown                 # GitHub-flavored Markdown
-dev-doctor --markdown -o report.md    # Save to file
+devdoc --json                     # Machine-readable JSON
+devdoc --markdown                 # GitHub-flavored Markdown
+devdoc --markdown -o report.md    # Save to file
 
 # Filtering checks
-dev-doctor --category node            # Only run Node checks
-dev-doctor --category env             # Only run Environment checks
-dev-doctor --check node.version       # Only run a specific check
+devdoc --category node            # Only run Node checks
+devdoc --category env             # Only run Environment checks
+devdoc --check node.version       # Only run a specific check
 
 # Show skipped checks
-dev-doctor --verbose
+devdoc --verbose
 ```
 
-### 2. `dev-doctor fix`
+### 2. `devdoc fix`
 Guided remediation mode.
 
 ```bash
 # Interactive mode (previews fix, asks for confirmation, executes, logs)
-dev-doctor fix
+devdoc fix
 
 # Dry run (previews all planned fixes without making changes)
-dev-doctor fix --dry-run
+devdoc fix --dry-run
 
 # Non-interactive mode (auto-confirms safe automated fixes, great for onboarding scripts)
-dev-doctor fix --yes
+devdoc fix --yes
 ```
 
-### 3. `dev-doctor init`
+### 3. `devdoc init`
 Create a `.doctorrc` configuration file in your project:
 
 ```bash
-dev-doctor init
+devdoc init
 ```
 
 ---
@@ -249,7 +247,7 @@ Place a `.doctorrc` or `doctor.config.json` in your repository root to configure
 You can also use Dev Doctor programmatically in Node.js / TypeScript:
 
 ```typescript
-import { DoctorEngine, TerminalRenderer, MarkdownRenderer } from '@itskapri/dev-doctor';
+import { DoctorEngine, TerminalRenderer, MarkdownRenderer } from 'devdoc';
 
 const engine = new DoctorEngine({ cwd: process.cwd() });
 const report = await engine.run();

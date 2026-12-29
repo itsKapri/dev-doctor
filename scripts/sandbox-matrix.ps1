@@ -1,7 +1,7 @@
 #requires -Version 5.1
 <#
 .SYNOPSIS
-  Runs dev-doctor against isolated sandboxed "machines" on Windows.
+  Runs devdoc against isolated sandboxed "machines" on Windows.
 
 .DESCRIPTION
   Creates temporary fixture repositories and controlled PATH shims (node.cmd,

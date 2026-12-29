@@ -162,7 +162,7 @@ export class TerminalRenderer {
       lines.push('');
       lines.push(
         pc.bold(pc.red(`  👉 To automatically review and apply recommended fixes, run: `)) +
-          pc.bgBlack(pc.green(pc.bold(' npx --package @itskapri/dev-doctor dev-doctor fix ')))
+          pc.bgBlack(pc.green(pc.bold(' npx devdoc fix ')))
       );
     }
 

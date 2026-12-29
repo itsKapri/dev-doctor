@@ -1,36 +1,29 @@
 {
-  "name": "@itskapri/dev-doctor",
+  "name": "devdoc",
   "version": "1.0.0",
   "description": "Cross-platform CLI that diagnoses why a repository won't run, explains causes in plain language, and guides automated fixes.",
   "type": "module",
   "bin": {
-    "dev-doctor": "dist/cli.js",
-    "doctor": "dist/cli.js"
+    "devdoc": "dist/cli.js"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "files": [
     "dist",
-    "README.md",
-    "LICENSE"
+    "!dist/**/*.map"
   ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/itsKapri/dev-doctor.git"
   },
-  "homepage": "https://github.com/itsKapri/dev-doctor#readme",
   "bugs": {
     "url": "https://github.com/itsKapri/dev-doctor/issues"
-  },
-  "publishConfig": {
-    "access": "public"
   },
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",
     "start": "node ./dist/cli.js",
     "test": "vitest run --exclude tests/e2e.test.ts",
-    "test:unit": "vitest run --exclude tests/e2e.test.ts",
     "test:e2e": "npm run build && vitest run tests/e2e.test.ts",
     "test:all": "npm run build && vitest run",
     "test:sandbox": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/sandbox-matrix.ps1",

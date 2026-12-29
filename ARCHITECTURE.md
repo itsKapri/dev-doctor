@@ -1,6 +1,6 @@
 # 📐 Dev Environment Doctor: Architecture & Implementation Guide
 
-This document provides a comprehensive technical breakdown of **Dev Environment Doctor** (`dev-doctor`), detailing the system design, subsystem mechanics, check catalog, test strategy, and implementation decisions.
+This document provides a comprehensive technical breakdown of **Dev Environment Doctor** (`devdoc`), detailing the system design, subsystem mechanics, check catalog, test strategy, and implementation decisions.
 
 ---
 
@@ -136,7 +136,7 @@ sequenceDiagram
     participant Fix as FixRunner (src/fix/runner.ts)
     participant Out as Terminal / MD / JSON
 
-    Dev->>CLI: dev-doctor doctor [options]
+    Dev->>CLI: devdoc doctor [options]
     CLI->>Engine: engine.run(options)
     Engine->>Platform: detect OS & platform capabilities
     Engine->>Project: inspect repository files & lockfiles
@@ -149,7 +149,7 @@ sequenceDiagram
     Engine-->>CLI: DiagnosticReport (results, summary, exitCode)
     CLI->>Out: render Terminal / Markdown / JSON
     
-    opt If dev-doctor fix is executed
+    opt If devdoc fix is executed
         CLI->>Fix: fixRunner.run(context, report)
         Fix->>Dev: preview (--dry-run) or prompt confirmation
         Fix->>Platform: execute safe fix commands
@@ -197,7 +197,7 @@ Before any report is printed to the terminal, exported to Markdown, or serialize
 - Private Keys (`-----BEGIN RSA PRIVATE KEY-----`) -> `[REDACTED_PRIVATE_KEY]`
 
 ### E. Guided Remediation Engine (`src/fix/runner.ts`)
-When `dev-doctor fix` is executed:
+When `devdoc fix` is executed:
 1. Gathers all checks reporting `fail` or `warn` that have an actionable `fix`.
 2. Categorizes each action by risk level:
    - `safe`: Non-destructive (e.g. copying `.env.example` to `.env`, adding `.env` to `.gitignore`).
@@ -236,7 +236,7 @@ Total Tests:       46 passed (46)
 
 ### B. End-to-End (E2E) Test Coverage (14 tests):
 1. **CLI Core**: `--version` string validation and `--help` options rendering.
-2. **Project Initialization**: `dev-doctor init` generates valid `.doctorrc` file on disk.
+2. **Project Initialization**: `devdoc init` generates valid `.doctorrc` file on disk.
 3. **Healthy Repository**: Exit code `0` (`status: 'healthy'`) when all project requirements are met.
 4. **Missing Environment Variables**: Exit code `2` (`status: 'failing'`) when `.env.example` exists without `.env`.
 5. **Conflicting Lockfiles**: Exit code `1` (`warnings`) when multiple lockfiles coexist.
