@@ -302,7 +302,7 @@ No changes have been made to your system.
 | `1` | **Warnings** | Non-blocking issues detected (e.g., missing author email, duplicate lockfiles). |
 | `2` | **Failures** | Blocker detected (e.g., Node version mismatch, missing `.env`, Docker stopped). |
 
-Continuous cross-platform validation is enforced via [GitHub Actions CI](https://github.com/itsKapri/dev-doctor/actions/workflows/ci.yml) across **Windows, macOS, and Ubuntu** on Node 18, 20, and 22, running the full unit + E2E test suite on every push and pull request.
+Continuous cross-platform validation is enforced via [GitHub Actions CI](https://github.com/itsKapri/dev-doctor/actions/workflows/ci.yml): **Ubuntu and Windows** run on Node 18, 20, and 22, while **macOS (Intel)** runs on Node 22. The full unit + E2E test suite runs on every push and pull request.
 
 ---
 
