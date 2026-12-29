@@ -283,7 +283,9 @@ npm run test:sandbox
 
 ## 🤝 Contributing
 
-We welcome new checks! See [CONTRIBUTING.md](CONTRIBUTING.md) for a guide on how to add a new check in 10 minutes.
+Found a bug or have an idea? [Open an issue](https://github.com/itsKapri/dev-doctor/issues/new/choose) and share the details.
+
+We welcome new checks too! See [CONTRIBUTING.md](CONTRIBUTING.md) for a guide on how to add a new check in 10 minutes.
 
 ---
 

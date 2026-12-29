@@ -1,0 +1,60 @@
+name: Bug report
+description: Report a problem with devdoc-cli
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve `devdoc-cli`! Please include enough detail to reproduce the issue.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the bug and what you expected to happen instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Commands you ran and the repository setup involved.
+      placeholder: |
+        1. Run `npx devdoc-cli`
+        2. Observe ...
+    validations:
+      required: true
+  - type: input
+    id: devdoc-version
+    attributes:
+      label: devdoc-cli version
+      description: Output of `devdoc-cli --version`
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: OS and shell
+      placeholder: Windows 11, PowerShell 7 / macOS 15, zsh / Ubuntu 24.04, bash
+    validations:
+      required: true
+  - type: input
+    id: node-version
+    attributes:
+      label: Node.js and npm versions
+      placeholder: Node 22.x, npm 11.x
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostic report (optional)
+      description: Paste output of `devdoc-cli doctor --json` if relevant. Review it before posting.
+      render: json
+  - type: textarea
+    id: extra
+    attributes:
+      label: Additional context
+      description: Logs, screenshots, or anything else that helps explain the issue.

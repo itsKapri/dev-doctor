@@ -1,0 +1,35 @@
+name: Feature request
+description: Suggest a new diagnostic check or improvement for devdoc-cli
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What repository or environment issue should devdoc-cli detect or handle better?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the check, output, or behavior you would like to see.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other approaches or workarounds you have considered.
+  - type: input
+    id: ecosystem
+    attributes:
+      label: Ecosystem or stack
+      placeholder: Node.js, Python, Rust, Docker, Android, Java, ...
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Example repositories, config files, or links that help explain the request.
