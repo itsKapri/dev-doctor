@@ -6,7 +6,7 @@
 
 ## 1. Project Overview & Philosophy
 
-**Dev Environment Doctor** (`devdoc`) is a cross-platform CLI tool engineered to diagnose why a software repository fails to build or run on a developer's machine. It detects missing runtimes, version mismatches, missing environment variables, conflicting lockfiles, and broken tooling, providing actionable remediation steps.
+**Dev Environment Doctor** (`devdoc-cli`) is a cross-platform CLI tool engineered to diagnose why a software repository fails to build or run on a developer's machine. It detects missing runtimes, version mismatches, missing environment variables, conflicting lockfiles, and broken tooling, providing actionable remediation steps.
 
 ### Non-Negotiable Invariants
 1. **OS Abstraction**: Never invoke Node `child_process` directly inside checks. Always route shell commands and filesystem inquiries through `ctx.platform` (`PlatformAdapter`).

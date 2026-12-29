@@ -9,7 +9,7 @@ export class TestSandbox {
     this.dir = dir;
   }
 
-  public static async create(prefix = 'devdoc-e2e-'): Promise<TestSandbox> {
+  public static async create(prefix = 'devdoc-cli-e2e-'): Promise<TestSandbox> {
     const randomSuffix = Math.random().toString(36).slice(2, 9);
     const sandboxDir = path.join(os.tmpdir(), `${prefix}${Date.now()}-${randomSuffix}`);
     await fs.mkdir(sandboxDir, { recursive: true });

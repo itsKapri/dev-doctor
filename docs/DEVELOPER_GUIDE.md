@@ -1,6 +1,6 @@
 # 🛠️ Dev Environment Doctor: Developer & Contributor Guide
 
-This guide details development workflows, testing strategies, mocking patterns, and architecture conventions for engineering new features in **Dev Environment Doctor** (`devdoc`).
+This guide details development workflows, testing strategies, mocking patterns, and architecture conventions for engineering new features in **Dev Environment Doctor** (`devdoc-cli`).
 
 ---
 

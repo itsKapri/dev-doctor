@@ -1,10 +1,10 @@
 {
-  "name": "@itskapri/devdoc",
+  "name": "devdoc-cli",
   "version": "1.0.0",
   "description": "Cross-platform CLI that diagnoses why a repository won't run, explains causes in plain language, and guides automated fixes.",
   "type": "module",
   "bin": {
-    "devdoc": "dist/cli.js"
+    "devdoc-cli": "dist/cli.js"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -18,9 +18,6 @@
   },
   "bugs": {
     "url": "https://github.com/itsKapri/dev-doctor/issues"
-  },
-  "publishConfig": {
-    "access": "public"
   },
   "scripts": {
     "build": "tsup",

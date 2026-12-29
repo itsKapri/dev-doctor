@@ -157,7 +157,7 @@ This catalog documents all built-in diagnostic checks implemented in **Dev Envir
 - **Applicability**: Active when `.env.example`, `.env.template`, or `.env.sample` exists.
 - **Verification**: Parses keys without printing secret values. Flags missing keys, empty values, and placeholders.
 - **Automated Fix**:
-  - `devdoc fix` copies `.env.example` -> `.env` safely (`risk: "safe"`).
+  - `devdoc-cli fix` copies `.env.example` -> `.env` safely (`risk: "safe"`).
 
 #### `env.git_ignored`
 - **Name**: Secret Leak Protection (.env in .gitignore)

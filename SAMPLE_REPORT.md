@@ -143,14 +143,14 @@ git config --global user.email "alex.doe@example.com"
 
 ## 🟢 Scenario B: Fully Healthy Repository
 
-When all requirements are satisfied, running `devdoc` outputs:
+When all requirements are satisfied, running `devdoc-cli` outputs:
 
 ```
 ╔═════════════════════════════════════════════════════════════════════════════╗
 ║                     🩺  DEV ENVIRONMENT DOCTOR v1.0.0                       ║
 ╚═════════════════════════════════════════════════════════════════════════════╝
 
-  Project: devdoc  (~/projects/devdoc)
+  Project: devdoc-cli  (~/projects/devdoc-cli)
   System:  windows (x64) • Node v24.21.0 • Shell: powershell.exe
   Detected Stacks:  Node.js   Git 
 

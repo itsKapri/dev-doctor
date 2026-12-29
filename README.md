@@ -1,4 +1,4 @@
-# 🩺 Dev Environment Doctor (`devdoc`)
+# 🩺 Dev Environment Doctor (`devdoc-cli`)
 
 > A cross-platform CLI that diagnoses why a repository won't run on a developer's machine, explains the root cause in plain language, and optionally guides automated fixes.
 
@@ -29,22 +29,22 @@ New team members hit this during onboarding, and engineering teams lose hours to
 Run instantly in any repository without installing:
 
 ```bash
-npx --package @itskapri/devdoc devdoc
+npx devdoc-cli
 ```
 
 Or install globally:
 
 ```bash
-npm install -g @itskapri/devdoc
+npm install -g devdoc-cli
 # Then run anywhere:
-devdoc
+devdoc-cli
 ```
 
 ---
 
 ## ✨ Core Features
 
-### 1. `doctor` Command (Default)
+### 1. `doctor` Subcommand (Default)
 Scans the current project and machine, reporting `PASS`, `WARN`, `FAIL`, and `SKIP` per check.
 - **Categorized output**: Git, Node & Package Managers, Java & JVM, Android SDK, Docker, Python, Environment & Secrets, and Custom repository checks.
 - **Plain-language explanations**: Written so a junior engineer immediately understands *why* it failed and what the impact is.
@@ -83,7 +83,7 @@ Dev Doctor parses project expectation sources automatically:
 - **File Export (`-o, --output-file <file>`)**: Writes reports directly to disk.
 - **Automatic Redaction**: Redacts user home directories (`~/...`), usernames (`[user]`), machine hostnames (`[host]`), JWT tokens, AWS keys, GitHub tokens, Bearer tokens, and private keys.
 
-### 6. Guided Interactive Fixes (`doctor fix`)
+### 6. Guided Interactive Fixes (`devdoc-cli fix`)
 - Shows exactly what will execute before touching your machine.
 - Asks for explicit confirmation for each fix.
 - Full `--dry-run` support to preview actions safely.
@@ -146,7 +146,7 @@ Repositories can configure custom checks, ignore irrelevant checks, and define r
   Results:   ✔ 2 passed  •  ⚠ 0 warnings  •  ✖ 4 failures  •  ○ 7 skipped
   Total:     13 checks completed in 1.42s
 
-  👉 To automatically review and apply recommended fixes, run:  npx --package @itskapri/devdoc devdoc fix 
+  👉 To automatically review and apply recommended fixes, run:  npx devdoc-cli fix 
 ╚═════════════════════════════════════════════════════════════════════════════╝
 ```
 
@@ -154,49 +154,49 @@ Repositories can configure custom checks, ignore irrelevant checks, and define r
 
 ## 🛠 CLI Commands & Usage
 
-### 1. `devdoc` / `devdoc doctor`
+### 1. `devdoc-cli` / `devdoc-cli doctor`
 Run full diagnostic scan on the repository.
 
 ```bash
 # Run in current directory
-devdoc
+devdoc-cli
 
 # Run in a specific repository path
-devdoc --cwd /path/to/other/repo
+devdoc-cli --cwd /path/to/other/repo
 
 # Output formats
-devdoc --json                     # Machine-readable JSON
-devdoc --markdown                 # GitHub-flavored Markdown
-devdoc --markdown -o report.md    # Save to file
+devdoc-cli --json                     # Machine-readable JSON
+devdoc-cli --markdown                 # GitHub-flavored Markdown
+devdoc-cli --markdown -o report.md    # Save to file
 
 # Filtering checks
-devdoc --category node            # Only run Node checks
-devdoc --category env             # Only run Environment checks
-devdoc --check node.version       # Only run a specific check
+devdoc-cli --category node            # Only run Node checks
+devdoc-cli --category env             # Only run Environment checks
+devdoc-cli --check node.version       # Only run a specific check
 
 # Show skipped checks
-devdoc --verbose
+devdoc-cli --verbose
 ```
 
-### 2. `devdoc fix`
+### 2. `devdoc-cli fix`
 Guided remediation mode.
 
 ```bash
 # Interactive mode (previews fix, asks for confirmation, executes, logs)
-devdoc fix
+devdoc-cli fix
 
 # Dry run (previews all planned fixes without making changes)
-devdoc fix --dry-run
+devdoc-cli fix --dry-run
 
 # Non-interactive mode (auto-confirms safe automated fixes, great for onboarding scripts)
-devdoc fix --yes
+devdoc-cli fix --yes
 ```
 
-### 3. `devdoc init`
+### 3. `devdoc-cli init`
 Create a `.doctorrc` configuration file in your project:
 
 ```bash
-devdoc init
+devdoc-cli init
 ```
 
 ---
@@ -247,7 +247,7 @@ Place a `.doctorrc` or `doctor.config.json` in your repository root to configure
 You can also use Dev Doctor programmatically in Node.js / TypeScript:
 
 ```typescript
-import { DoctorEngine, TerminalRenderer, MarkdownRenderer } from '@itskapri/devdoc';
+import { DoctorEngine, TerminalRenderer, MarkdownRenderer } from 'devdoc-cli';
 
 const engine = new DoctorEngine({ cwd: process.cwd() });
 const report = await engine.run();

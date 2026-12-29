@@ -16,7 +16,7 @@ import type { DoctorOptions } from './types/context.js';
 const program = new Command();
 
 program
-  .name('devdoc')
+  .name('devdoc-cli')
   .description('🩺 Cross-platform CLI that diagnoses why a repository won\'t run and guides fixes')
   .version(VERSION);
 
