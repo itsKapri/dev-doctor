@@ -1,0 +1,136 @@
+import type { DiagnosticReport } from '../types/report.js';
+
+export class MarkdownRenderer {
+  static render(report: DiagnosticReport): string {
+    const lines: string[] = [];
+
+    lines.push('# 🩺 Dev Environment Doctor Diagnostic Report');
+    lines.push('');
+    lines.push(`Generated: \`${report.timestamp}\` | Doctor Version: \`v${report.version}\``);
+    lines.push('');
+
+    // Executive Summary
+    lines.push('## Executive Summary');
+    lines.push('');
+    let statusEmoji = '🟢 **Healthy** (All checks passed)';
+    if (report.summary.status === 'failing') {
+      statusEmoji = '🔴 **Failing** (Immediate action needed to run this project)';
+    } else if (report.summary.status === 'warnings') {
+      statusEmoji = '🟡 **Warnings** (Potential inconsistencies detected)';
+    }
+
+    lines.push(`- **Overall Status:** ${statusEmoji}`);
+    lines.push(`- **Passed:** ${report.summary.passed}`);
+    lines.push(`- **Warnings:** ${report.summary.warnings}`);
+    lines.push(`- **Failures:** ${report.summary.failures}`);
+    lines.push(`- **Skipped:** ${report.summary.skipped}`);
+    lines.push(`- **Scan Duration:** ${(report.summary.durationMs / 1000).toFixed(2)}s`);
+    lines.push('');
+
+    // Environment & System Information Table
+    lines.push('## Environment Information');
+    lines.push('');
+    lines.push('| Property | Value |');
+    lines.push('|---|---|');
+    lines.push(`| **Project Name** | \`${report.project.name}\` |`);
+    lines.push(`| **Project Root** | \`${report.project.rootRedacted}\` |`);
+    lines.push(`| **Detected Stacks** | ${report.project.detectedTypes.join(', ') || 'Generic'} |`);
+    lines.push(`| **Operating System** | \`${report.system.platform}\` (${report.system.osVersion}) |`);
+    lines.push(`| **Architecture** | \`${report.system.arch}\` |`);
+    lines.push(`| **Node.js Runtime** | \`${report.system.nodeRuntime}\` |`);
+    lines.push(`| **Shell** | \`${report.system.shell}\` |`);
+    if (Object.keys(report.project.expectedVersions).length > 0) {
+      const expList = Object.entries(report.project.expectedVersions)
+        .map(([k, v]) => `${k}: ${v}`)
+        .join(', ');
+      lines.push(`| **Expected Versions** | \`${expList}\` |`);
+    }
+    if (report.project.lockfiles.length > 0) {
+      lines.push(`| **Lockfiles** | \`${report.project.lockfiles.join(', ')}\` |`);
+    }
+    lines.push('');
+
+    // Check Results Table
+    lines.push('## Diagnostic Results');
+    lines.push('');
+    lines.push('| Status | Category | Check | Details |');
+    lines.push('|:---:|---|---|---|');
+
+    for (const res of report.results) {
+      let badge = '🟢 PASS';
+      if (res.status === 'fail') badge = '🔴 FAIL';
+      if (res.status === 'warn') badge = '🟡 WARN';
+      if (res.status === 'skip') badge = '⚪ SKIP';
+
+      lines.push(`| ${badge} | \`${res.category}\` | **${res.name}** | ${res.message} |`);
+    }
+    lines.push('');
+
+    // Issues & Actionable Fixes Section
+    const issues = report.results.filter((r) => r.status === 'fail' || r.status === 'warn');
+    if (issues.length > 0) {
+      lines.push('## Recommended Actions');
+      lines.push('');
+      for (const issue of issues) {
+        const severityEmoji = issue.status === 'fail' ? '❌' : '⚠️';
+        lines.push(`### ${severityEmoji} ${issue.name} (\`${issue.id}\`)`);
+        lines.push('');
+        lines.push(`**Problem:** ${issue.message}`);
+        lines.push('');
+        lines.push(`**Why this matters:** ${issue.explanation}`);
+        lines.push('');
+
+        if (issue.confidence) {
+          lines.push(`**Confidence:** \`${issue.confidence.toUpperCase()}\``);
+          lines.push('');
+        }
+
+        if (issue.evidence && issue.evidence.length > 0) {
+          lines.push('**Evidence:**');
+          for (const ev of issue.evidence) {
+            lines.push(`- ${ev}`);
+          }
+          lines.push('');
+        }
+
+        if (issue.expectedValue && issue.detectedValue) {
+          lines.push(`- **Expected:** \`${issue.expectedValue}\``);
+          lines.push(`- **Detected:** \`${issue.detectedValue}\``);
+          lines.push('');
+        }
+
+        if (issue.safetyGuarantee) {
+          lines.push(`**Safety:** ${issue.safetyGuarantee}`);
+          lines.push('');
+        }
+
+        if (issue.fix) {
+          lines.push(`**Recommended Action: ${issue.fix.title}**`);
+          if (issue.fix.command) {
+            lines.push('');
+            lines.push('```bash');
+            lines.push(issue.fix.command);
+            lines.push('```');
+          }
+          if (issue.fix.manualInstructions && issue.fix.manualInstructions.length > 0) {
+            lines.push('');
+            for (const instr of issue.fix.manualInstructions) {
+              lines.push(`- ${instr}`);
+            }
+          }
+        }
+
+        if (issue.docsUrl) {
+          lines.push('');
+          lines.push(`[Relevant Documentation](${issue.docsUrl})`);
+        }
+        lines.push('');
+      }
+    }
+
+    lines.push('---');
+    lines.push('*Report generated by [Dev Environment Doctor](https://github.com/developer/dev-doctor)*');
+
+    return lines.join('\n');
+  }
+}

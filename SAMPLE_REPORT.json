@@ -1,0 +1,216 @@
+{
+  "version": "1.0.0",
+  "timestamp": "2026-10-23T14:51:36.373Z",
+  "system": {
+    "platform": "windows",
+    "osVersion": "Windows_NT 10.0.26200 (win32)",
+    "arch": "x64",
+    "shell": "C:\\WINDOWS\\system32\\cmd.exe",
+    "homedirRedacted": "~",
+    "usernameRedacted": "[user]",
+    "hostnameRedacted": "[host]",
+    "nodeRuntime": "v24.21.0"
+  },
+  "project": {
+    "name": "dev-doctor",
+    "rootRedacted": "D:\\Developer\\dev-doctor",
+    "detectedTypes": [
+      "Node.js"
+    ],
+    "expectedVersions": {
+      "node": ">=18.0.0 (package.json (engines.node))"
+    },
+    "lockfiles": [
+      "package-lock.json"
+    ]
+  },
+  "results": [
+    {
+      "id": "git.installed",
+      "name": "Git VCS Installed",
+      "category": "git",
+      "status": "pass",
+      "severity": "fail",
+      "message": "Git is installed (git version 2.56.0.windows.2) at C:/Program Files/Git/cmd/git.exe",
+      "explanation": "Git is installed and responsive.",
+      "detectedValue": "2.56.0",
+      "durationMs": 992
+    },
+    {
+      "id": "git.user_config",
+      "name": "Git User Identity Config",
+      "category": "git",
+      "status": "pass",
+      "severity": "warn",
+      "message": "Git identity is configured ([user] <nk92042@gmail.com>)",
+      "explanation": "Git user.name and user.email are properly configured.",
+      "detectedValue": "[user] <nk92042@gmail.com>",
+      "durationMs": 1088
+    },
+    {
+      "id": "git.line_endings",
+      "name": "Git Line Endings Configuration",
+      "category": "git",
+      "status": "skip",
+      "severity": "warn",
+      "message": "Not applicable to this repository",
+      "explanation": "This check is disabled or irrelevant for the current project type.",
+      "durationMs": 0
+    },
+    {
+      "id": "node.installed",
+      "name": "Node.js Runtime Installed",
+      "category": "node",
+      "status": "pass",
+      "severity": "fail",
+      "message": "Node.js is installed (v24.21.0) at C:/Program Files/nodejs/node.exe",
+      "explanation": "Node.js executable is present and responsive on your system PATH.",
+      "detectedValue": "v24.21.0",
+      "durationMs": 1109
+    },
+    {
+      "id": "node.version",
+      "name": "Node.js Version Compatibility",
+      "category": "node",
+      "status": "pass",
+      "severity": "fail",
+      "message": "Node.js v24.21.0 satisfies package.json (engines.node) (>=18.0.0)",
+      "explanation": "Your installed Node version (24.21.0) meets the repository requirement (>=18.0.0).",
+      "detectedValue": "v24.21.0",
+      "expectedValue": ">=18.0.0 (via package.json (engines.node))",
+      "durationMs": 643
+    },
+    {
+      "id": "node.package_manager",
+      "name": "Package Manager & Corepack",
+      "category": "node",
+      "status": "pass",
+      "severity": "fail",
+      "message": "npm is installed (v11.19.0) at C:/Program Files/nodejs/npm",
+      "explanation": "The required package manager (npm) is properly installed and matches project expectations.",
+      "detectedValue": "npm v11.19.0",
+      "durationMs": 2217
+    },
+    {
+      "id": "node.lockfile_conflict",
+      "name": "Lockfile Integrity & Conflict",
+      "category": "node",
+      "status": "pass",
+      "severity": "warn",
+      "message": "Single consistent lockfile found: package-lock.json (npm)",
+      "explanation": "No conflicting lockfiles were detected in the project root.",
+      "detectedValue": "package-lock.json",
+      "durationMs": 0
+    },
+    {
+      "id": "env.variables",
+      "name": "Environment Variables (.env)",
+      "category": "environment",
+      "status": "skip",
+      "severity": "fail",
+      "message": "Not applicable to this repository",
+      "explanation": "This check is disabled or irrelevant for the current project type.",
+      "durationMs": 0
+    },
+    {
+      "id": "env.git_ignored",
+      "name": "Secret Leak Protection (.env in .gitignore)",
+      "category": "environment",
+      "status": "skip",
+      "severity": "fail",
+      "message": "Not applicable to this repository",
+      "explanation": "This check is disabled or irrelevant for the current project type.",
+      "durationMs": 0
+    },
+    {
+      "id": "java.installed",
+      "name": "Java / JDK Installed",
+      "category": "java",
+      "status": "skip",
+      "severity": "fail",
+      "message": "Not applicable to this repository",
+      "explanation": "This check is disabled or irrelevant for the current project type.",
+      "durationMs": 0
+    },
+    {
+      "id": "java.version",
+      "name": "Java Version Compatibility",
+      "category": "java",
+      "status": "skip",
+      "severity": "fail",
+      "message": "Not applicable to this repository",
+      "explanation": "This check is disabled or irrelevant for the current project type.",
+      "durationMs": 0
+    },
+    {
+      "id": "java.home",
+      "name": "JAVA_HOME Environment Variable",
+      "category": "java",
+      "status": "skip",
+      "severity": "fail",
+      "message": "Not applicable to this repository",
+      "explanation": "This check is disabled or irrelevant for the current project type.",
+      "durationMs": 0
+    },
+    {
+      "id": "android.sdk",
+      "name": "Android SDK Configuration",
+      "category": "android",
+      "status": "skip",
+      "severity": "fail",
+      "message": "Not applicable to this repository",
+      "explanation": "This check is disabled or irrelevant for the current project type.",
+      "durationMs": 0
+    },
+    {
+      "id": "android.adb",
+      "name": "Android Debug Bridge (adb) in PATH",
+      "category": "android",
+      "status": "skip",
+      "severity": "warn",
+      "message": "Not applicable to this repository",
+      "explanation": "This check is disabled or irrelevant for the current project type.",
+      "durationMs": 0
+    },
+    {
+      "id": "docker.installed",
+      "name": "Docker CLI Installed",
+      "category": "docker",
+      "status": "skip",
+      "severity": "fail",
+      "message": "Not applicable to this repository",
+      "explanation": "This check is disabled or irrelevant for the current project type.",
+      "durationMs": 0
+    },
+    {
+      "id": "docker.daemon",
+      "name": "Docker Daemon Running",
+      "category": "docker",
+      "status": "skip",
+      "severity": "fail",
+      "message": "Not applicable to this repository",
+      "explanation": "This check is disabled or irrelevant for the current project type.",
+      "durationMs": 0
+    },
+    {
+      "id": "python.runtime",
+      "name": "Python Runtime & Virtualenv",
+      "category": "python",
+      "status": "skip",
+      "severity": "fail",
+      "message": "Not applicable to this repository",
+      "explanation": "This check is disabled or irrelevant for the current project type.",
+      "durationMs": 0
+    }
+  ],
+  "summary": {
+    "total": 17,
+    "passed": 6,
+    "warnings": 0,
+    "failures": 0,
+    "skipped": 11,
+    "durationMs": 7150,
+    "status": "healthy"
+  },
+  "exitCode": 0
+}

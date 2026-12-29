@@ -1,0 +1,18 @@
+{
+  "requiredTools": [
+    "node",
+    "git"
+  ],
+  "ignoreChecks": [],
+  "envFile": ".env",
+  "envExample": ".env.example",
+  "customChecks": [
+    {
+      "id": "custom.port_available",
+      "name": "Port 3000 Availability",
+      "severity": "warn",
+      "description": "Ensure port 3000 is not blocked by a leftover zombie process",
+      "explanation": "Development server runs on port 3000 by default."
+    }
+  ]
+}

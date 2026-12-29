@@ -1,0 +1,34 @@
+# Dev Environment Doctor (`dev-doctor`)
+> Autonomous cross-platform CLI tool that diagnoses why a software repository fails to build or run on a developer's machine, explains root causes in plain language, and guides safe automated fixes.
+
+## System Capabilities
+- Multi-runtime detection: Node.js, Java / JVM, Android SDK, Git, Docker, Python.
+- Version requirement parsing: `.nvmrc`, `.node-version`, `.tool-versions`, Gradle (`jvmToolchain`), Maven `pom.xml`, `package.json` (`engines`, `packageManager`).
+- Environment variable diagnostics: audits `.env` against `.env.example`, detects missing keys, blanks, and unpopulated placeholders.
+- Security-first redaction: automatically sanitizes home directories, usernames, hostnames, JWTs, AWS credentials, GitHub tokens, and database passwords before rendering or exporting.
+- Interactive & automated remediation: `dev-doctor fix` with `--dry-run` and `-y` flags.
+- Untrusted codebase security boundary: repository-defined shell commands in `.doctorrc` are blocked unless explicitly allowed via `--allow-custom-checks`.
+
+## Critical Documentation Map for LLMs & AI Agents
+- [AGENTS.md](AGENTS.md): **Primary AI entry point** — ultra-dense system map, domain models, contracts, and extension recipes.
+- [ARCHITECTURE.md](ARCHITECTURE.md): Comprehensive system design, subsystem mechanics, sequence diagrams, and security boundaries.
+- [docs/CHECK_CATALOG.md](docs/CHECK_CATALOG.md): Complete index of all 18 built-in diagnostic checks with trigger rules, severity, and remediation steps.
+- [docs/DEVELOPER_GUIDE.md](docs/DEVELOPER_GUIDE.md): Developer workflows, testing patterns with MockPlatformAdapter, and debugging recipes.
+- [README.md](README.md): Human-oriented user guide, installation, and feature showcase.
+- [CONTRIBUTING.md](CONTRIBUTING.md): Contribution guidelines and code standards.
+
+## Core Commands
+- `dev-doctor` (or `dev-doctor doctor`): Run full diagnostic scan on current workspace.
+- `dev-doctor doctor --json`: Output machine-readable JSON report.
+- `dev-doctor doctor --markdown`: Output GitHub-flavored Markdown report.
+- `dev-doctor doctor -o <file>`: Save report to specified file path.
+- `dev-doctor doctor --category <category>`: Run checks for a single category (`node`, `java`, `android`, `git`, `docker`, `python`, `environment`).
+- `dev-doctor doctor --check <id>`: Run a specific check ID (e.g. `node.version`, `git.installed`).
+- `dev-doctor fix --dry-run`: Preview remediation actions without filesystem mutation.
+- `dev-doctor fix -y`: Automatically confirm and execute safe remediation actions.
+- `dev-doctor init`: Generate default `.doctorrc` project configuration file.
+
+## Exit Code Semantics
+- `0`: Healthy — all checks passed.
+- `1`: Warning — non-blocking issues detected (e.g., conflicting lockfiles, missing git email).
+- `2`: Failure — blocker detected (e.g., missing runtime, version incompatibility, missing .env).

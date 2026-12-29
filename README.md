@@ -1,0 +1,286 @@
+# 🩺 Dev Environment Doctor (`dev-doctor`)
+
+> A cross-platform CLI that diagnoses why a repository won't run on a developer's machine, explains the root cause in plain language, and optionally guides automated fixes.
+
+[![Tests](https://img.shields.io/badge/tests-30%2F30%20passing-brightgreen)](file:///d:/Developer/dev-doctor/tests)
+[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20WSL-blue)]()
+[![Node](https://img.shields.io/badge/node-%3E%3D18.0.0-green)]()
+[![License](https://img.shields.io/badge/license-MIT-purple)]()
+
+---
+
+## ⚡ Problem
+
+A repository works seamlessly on one engineer's machine but fails on another because of:
+- Mismatched Node or Java versions
+- Missing or empty environment variables (`.env`)
+- Wrong package manager (running `npm` on a `pnpm` or `yarn` repo, or multiple conflicting lockfiles)
+- Missing SDKs (`ANDROID_HOME`, `JAVA_HOME`, `platform-tools`, `build-tools`)
+- Docker daemon not running or Docker CLI missing
+- OS-specific line endings (`CRLF` vs `LF`) breaking Linux/Docker scripts
+- Missing Git author identity
+
+New team members hit this during onboarding, and engineering teams lose hours to it. **Dev Environment Doctor** eliminates onboarding friction by detecting blockers in seconds and giving junior-friendly explanations.
+
+---
+
+## 🚀 Quick Start
+
+Run instantly in any repository without installing:
+
+```bash
+npx dev-doctor
+```
+
+Or install globally:
+
+```bash
+npm install -g dev-doctor
+# Then run anywhere:
+dev-doctor
+# or
+doctor
+```
+
+---
+
+## ✨ Core Features
+
+### 1. `doctor` Command (Default)
+Scans the current project and machine, reporting `PASS`, `WARN`, `FAIL`, and `SKIP` per check.
+- **Categorized output**: Git, Node & Package Managers, Java & JVM, Android SDK, Docker, Python, Environment & Secrets, and Custom repository checks.
+- **Plain-language explanations**: Written so a junior engineer immediately understands *why* it failed and what the impact is.
+- **Clean exit codes**: `0` = Healthy, `1` = Warnings, `2` = Failures (ideal for CI pipelines or `npm run predev` scripts).
+
+### 2. Comprehensive Tool Checks
+- **Node.js**: Detects installation, binary path, and version compatibility.
+- **Package Managers**: Validates `npm`, `yarn`, `pnpm`, `bun`, and `corepack` activation.
+- **Lockfile Integrity**: Detects dangerous conflicting lockfiles (e.g. `package-lock.json` + `yarn.lock` or `pnpm-lock.yaml`).
+- **Java / JDK**: Detects installed JDK, validates `JAVA_HOME`, and detects version mismatches.
+- **Android SDK**: Validates `ANDROID_HOME` / `ANDROID_SDK_ROOT`, presence of `platform-tools`, `build-tools`, and `platforms`, plus `adb` in PATH.
+- **Git**: Validates Git installation, configured `user.name` and `user.email`, and line-ending settings (`core.autocrlf` and `.gitattributes`).
+- **Docker**: Detects Docker CLI installation and verifies that the Docker daemon is actually running.
+- **Python**: Detects Python runtime and virtualenv status when Python files are detected.
+
+### 3. Project-Aware Version Conflict Detection
+Dev Doctor parses project expectation sources automatically:
+- `.nvmrc` (exact versions, ranges, and LTS aliases like `lts/iron`, `lts/*`)
+- `.node-version`
+- `.tool-versions` (asdf, rtx, mise)
+- `package.json` (`engines.node`, `engines.npm`, `engines.yarn`, `engines.pnpm`, `packageManager`, and `volta`)
+- `.java-version`
+- Gradle (`build.gradle`, `build.gradle.kts`, `gradle/wrapper/gradle-wrapper.properties`, toolchains)
+- Maven (`pom.xml` `<java.version>`, `<maven.compiler.target>`, `<release>`)
+
+### 4. Safe Environment Variable Auditing
+- Compares `.env.example`, `.env.template`, or `.env.sample` against your local `.env`.
+- Reports missing variables, blank variables, and variables still set to placeholder values (`YOUR_API_KEY_HERE`, `TODO`, `CHANGEME`).
+- **Zero Secret Exposure**: Values are never printed or leaked in output.
+- **Secret Leak Protection**: Checks if `.env` is tracked in Git or excluded in `.gitignore`.
+
+### 5. Shareable Diagnostic Reports
+- **Terminal**: Rich, colored ANSI report with badges and remediation hints.
+- **Markdown (`--markdown`)**: Clean, formatted GitHub-flavored markdown report ready to paste into GitHub issues or team chats.
+- **JSON (`--json`)**: Machine-readable JSON schema for CI, tooling, or automated dashboards.
+- **File Export (`-o, --output-file <file>`)**: Writes reports directly to disk.
+- **Automatic Redaction**: Redacts user home directories (`~/...`), usernames (`[user]`), machine hostnames (`[host]`), JWT tokens, AWS keys, GitHub tokens, Bearer tokens, and private keys.
+
+### 6. Guided Interactive Fixes (`doctor fix`)
+- Shows exactly what will execute before touching your machine.
+- Asks for explicit confirmation for each fix.
+- Full `--dry-run` support to preview actions safely.
+- **Prefers Version Managers**: Suggests `fnm`, `nvm`, `volta`, or `sdkman` instead of modifying global system installations.
+- Automated file creation (e.g., initializing `.env` from template, adding `.env` to `.gitignore`).
+- Audit logging of every change attempted and applied.
+
+### 7. Custom Repository Configuration (`.doctorrc`)
+Repositories can configure custom checks, ignore irrelevant checks, and define required tools in `.doctorrc` or `doctor.config.json`.
+
+---
+
+## 🖥 Sample Terminal Output
+
+```
+╔═════════════════════════════════════════════════════════════════════════════╗
+║                     🩺  DEV ENVIRONMENT DOCTOR v1.0.0                       ║
+╚═════════════════════════════════════════════════════════════════════════════╝
+
+  Project: fullstack-platform  (~/projects/fullstack-platform)
+  System:  macos (arm64) • Node v18.19.0 • Shell: /bin/zsh
+  Detected Stacks:  Node.js   Docker 
+
+── Git & Version Control ───────────────────────────────────────
+  ✔ PASS  Git VCS Installed: Git is installed (git version 2.43.0) at /usr/bin/git
+  ✔ PASS  Git User Identity Config: Git identity is configured (Alex Doe <alex@example.com>)
+
+── Node.js & Package Managers ──────────────────────────────────
+  ✔ PASS  Node.js Runtime Installed: Node.js is installed (v18.19.0) at ~/.nvm/versions/node/v18.19.0/bin/node
+  ✖ FAIL  Node.js Version Compatibility: Node.js version mismatch: installed v18.19.0, but project expects 20.10.0 (.nvmrc)
+         Why: This repository expects Node.js version 20.10.0 (defined in .nvmrc), but your machine has Node.js v18.19.0 active.
+         Expected: 20.10.0 (from .nvmrc)  Detected: v18.19.0
+         👉 Suggested Fix: Switch Node.js to 20.10.0
+            $ fnm use 20.10.0 --install-if-missing
+            • Using fnm: fnm use 20.10.0 --install-if-missing
+            • Using nvm: nvm install 20.10.0 && nvm use 20.10.0
+
+  ✖ FAIL  Package Manager & Corepack: Required package manager 'pnpm' is not installed
+         Why: The repository uses pnpm for managing dependencies (detected via packageManager), but 'pnpm' is not available on your PATH.
+         Expected: pnpm  Detected: Not installed
+         👉 Suggested Fix: Enable pnpm via Corepack
+            $ corepack enable
+
+── Environment & Secrets ───────────────────────────────────────
+  ✖ FAIL  Environment Variables (.env): Missing .env file! Expected based on .env.example
+         Why: This project provides .env.example containing 6 environment variables, but no .env file exists.
+         Expected: .env created from .env.example  Detected: No .env file found
+         👉 Suggested Fix: Copy .env.example to .env
+            $ cp ".env.example" .env
+
+── Containers & Docker ─────────────────────────────────────────
+  ✖ FAIL  Docker Daemon Running: Docker daemon is not running
+         Why: The Docker CLI is installed, but the background Docker service is not running. Commands like `docker-compose up` will fail.
+         Expected: Docker daemon active  Detected: Stopped / Unreachable
+         👉 Suggested Fix: Start Docker daemon / Docker Desktop
+            • Launch Docker Desktop from your applications menu and wait for the engine to initialize
+
+╔═════════════════════════════ DIAGNOSTIC SUMMARY ════════════════════════════╗
+  Status:     ACTION REQUIRED: REPO UNHEALTHY 
+  Results:   ✔ 2 passed  •  ⚠ 0 warnings  •  ✖ 4 failures  •  ○ 7 skipped
+  Total:     13 checks completed in 1.42s
+
+  👉 To automatically review and apply recommended fixes, run:  npx dev-doctor fix 
+╚═════════════════════════════════════════════════════════════════════════════╝
+```
+
+---
+
+## 🛠 CLI Commands & Usage
+
+### 1. `dev-doctor` / `dev-doctor doctor`
+Run full diagnostic scan on the repository.
+
+```bash
+# Run in current directory
+dev-doctor
+
+# Run in a specific repository path
+dev-doctor --cwd /path/to/other/repo
+
+# Output formats
+dev-doctor --json                     # Machine-readable JSON
+dev-doctor --markdown                 # GitHub-flavored Markdown
+dev-doctor --markdown -o report.md    # Save to file
+
+# Filtering checks
+dev-doctor --category node            # Only run Node checks
+dev-doctor --category env             # Only run Environment checks
+dev-doctor --check node.version       # Only run a specific check
+
+# Show skipped checks
+dev-doctor --verbose
+```
+
+### 2. `dev-doctor fix`
+Guided remediation mode.
+
+```bash
+# Interactive mode (previews fix, asks for confirmation, executes, logs)
+dev-doctor fix
+
+# Dry run (previews all planned fixes without making changes)
+dev-doctor fix --dry-run
+
+# Non-interactive mode (auto-confirms safe automated fixes, great for onboarding scripts)
+dev-doctor fix --yes
+```
+
+### 3. `dev-doctor init`
+Create a `.doctorrc` configuration file in your project:
+
+```bash
+dev-doctor init
+```
+
+---
+
+## ⚙ Project Configuration (`.doctorrc` / `doctor.config.json`)
+
+Place a `.doctorrc` or `doctor.config.json` in your repository root to configure custom rules:
+
+```json
+{
+  "requiredTools": ["node", "pnpm", "docker"],
+  "ignoreChecks": ["android.sdk"],
+  "envFile": ".env.local",
+  "envExample": ".env.example",
+  "customChecks": [
+    {
+      "id": "custom.port_3000",
+      "name": "Port 3000 Available",
+      "severity": "warn",
+      "explanation": "Next.js dev server requires port 3000.",
+      "command": "node -e \"const s = require('net').createServer().listen(3000, () => s.close())\""
+    },
+    {
+      "id": "custom.credentials_file",
+      "name": "Firebase Service Account Key",
+      "severity": "fail",
+      "fileMustExist": "config/service-account.json",
+      "explanation": "Local authentication tests require the Firebase emulator service account key."
+    }
+  ]
+}
+```
+
+---
+
+## 🚦 Exit Codes for CI / Scripts
+
+| Exit Code | Meaning | Use Case |
+|:---:|---|---|
+| `0` | **Healthy** (All applicable checks passed) | Commit hooks / CI pass |
+| `1` | **Warnings** (Potential inconsistencies, non-blocking) | Warning alert in CI |
+| `2` | **Failures** (Active blockers preventing repo execution) | Block build / alert engineer |
+
+---
+
+## 📚 API / Library Usage
+
+You can also use Dev Doctor programmatically in Node.js / TypeScript:
+
+```typescript
+import { DoctorEngine, TerminalRenderer, MarkdownRenderer } from 'dev-doctor';
+
+const engine = new DoctorEngine({ cwd: process.cwd() });
+const report = await engine.run();
+
+console.log(`Exit code: ${report.exitCode}`);
+console.log(`Passed: ${report.summary.passed}, Failures: ${report.summary.failures}`);
+
+if (report.exitCode !== 0) {
+  const markdown = MarkdownRenderer.render(report);
+  // Post report to GitHub PR or Slack webhook
+}
+```
+
+---
+
+## 🧪 Testing
+
+Run the full cross-platform unit test suite (30 unit tests using mocked platform adapters):
+
+```bash
+npm test
+```
+
+---
+
+## 🤝 Contributing
+
+We welcome new checks! See [CONTRIBUTING.md](file:///d:/Developer/dev-doctor/CONTRIBUTING.md) for a guide on how to add a new check in 10 minutes.
+
+---
+
+## 📄 License
+
+MIT © Dev Doctor Contributors

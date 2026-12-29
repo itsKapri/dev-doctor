@@ -1,0 +1,61 @@
+{
+  "name": "dev-doctor",
+  "version": "1.0.0",
+  "description": "Cross-platform CLI that diagnoses why a repository won't run, explains causes in plain language, and guides automated fixes.",
+  "type": "module",
+  "bin": {
+    "dev-doctor": "./dist/cli.js",
+    "doctor": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "start": "node ./dist/cli.js",
+    "test": "vitest run --exclude tests/e2e.test.ts",
+    "test:unit": "vitest run --exclude tests/e2e.test.ts",
+    "test:e2e": "npm run build && vitest run tests/e2e.test.ts",
+    "test:all": "npm run build && vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "cli",
+    "doctor",
+    "diagnostics",
+    "developer-experience",
+    "onboarding",
+    "cross-platform",
+    "troubleshooting",
+    "node",
+    "java",
+    "android",
+    "git",
+    "docker"
+  ],
+  "author": "Nilesh Kapri",
+  "license": "MIT",
+  "dependencies": {
+    "@inquirer/prompts": "^7.3.2",
+    "commander": "^13.1.0",
+    "dotenv": "^16.4.7",
+    "picocolors": "^1.1.1",
+    "semver": "^7.7.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.5",
+    "@types/semver": "^7.5.8",
+    "tsup": "^8.4.0",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.7"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
