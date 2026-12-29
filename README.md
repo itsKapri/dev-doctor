@@ -148,7 +148,7 @@ Repositories can configure custom checks, ignore irrelevant checks, and define r
   Results:   ✔ 2 passed  •  ⚠ 0 warnings  •  ✖ 4 failures  •  ○ 7 skipped
   Total:     13 checks completed in 1.42s
 
-  👉 To automatically review and apply recommended fixes, run:  npx @itskapri/dev-doctor fix 
+  👉 To automatically review and apply recommended fixes, run:  npx --package @itskapri/dev-doctor dev-doctor fix 
 ╚═════════════════════════════════════════════════════════════════════════════╝
 ```
 
