@@ -2,7 +2,7 @@
 
 > A cross-platform CLI that diagnoses why a repository won't run on a developer's machine, explains the root cause in plain language, and optionally guides automated fixes.
 
-[![Tests](https://img.shields.io/badge/tests-45%2F45%20passing-brightgreen)](https://github.com/itsKapri/dev-doctor/actions/workflows/ci.yml)
+[![Tests](https://img.shields.io/badge/tests-46%2F46%20passing-brightgreen)](https://github.com/itsKapri/dev-doctor/actions/workflows/ci.yml)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20WSL-blue)]()
 [![Node](https://img.shields.io/badge/node-%3E%3D18.0.0-green)]()
 [![License](https://img.shields.io/badge/license-MIT-purple)]()
@@ -268,13 +268,13 @@ if (report.exitCode !== 0) {
 ## 🧪 Testing
 
 ```bash
-# Unit tests (31 tests using mocked platform adapters)
+# Unit tests (32 tests using mocked platform adapters)
 npm test
 
 # End-to-End tests (builds the CLI and runs 14 real child-process tests)
 npm run test:e2e
 
-# Full suite (build + unit + E2E, 45 tests total)
+# Full suite (build + unit + E2E, 46 tests total)
 npm run test:all
 
 # Windows sandbox matrix (simulates broken machines using PATH shims)

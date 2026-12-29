@@ -6,7 +6,8 @@ export const gitConfigCheck: CheckDefinition = {
   name: 'Git User Identity Config',
   category: 'git',
   severity: 'warn',
-  isApplicable: async (ctx: DoctorContext) => Boolean(await ctx.platform.which('git')),
+  isApplicable: async (ctx: DoctorContext) =>
+    ctx.project.isGitRepo && Boolean(await ctx.platform.which('git')),
   run: async (ctx: DoctorContext): Promise<CheckResult> => {
     const startTime = Date.now();
 

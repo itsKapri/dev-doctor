@@ -79,7 +79,8 @@ function Invoke-SandboxDoctor {
 
   $savedPath = $env:PATH
   $savedEnv = @{}
-  foreach ($key in @('JAVA_HOME', 'ANDROID_HOME', 'ANDROID_SDK_ROOT', 'VIRTUAL_ENV', 'CONDA_DEFAULT_ENV')) {
+  $envKeys = @('JAVA_HOME', 'ANDROID_HOME', 'ANDROID_SDK_ROOT', 'VIRTUAL_ENV', 'CONDA_DEFAULT_ENV') + @($EnvVars.Keys)
+  foreach ($key in ($envKeys | Select-Object -Unique)) {
     $savedEnv[$key] = [Environment]::GetEnvironmentVariable($key, 'Process')
   }
 
@@ -194,6 +195,10 @@ $customFixture = New-Fixture 'custom-check' @{
 $fakeJdk = Join-Path $root 'fake-jdk'
 Write-Utf8NoBom (Join-Path $fakeJdk 'bin\java.exe') ''
 
+# Empty global git config to simulate CI runners with no git user identity
+$emptyGitConfig = Join-Path $root 'empty-gitconfig'
+Write-Utf8NoBom $emptyGitConfig ''
+
 # ---------- shim sets ----------
 $node20Shims = New-ShimDir 'node20' @{
   node = 'echo v20.10.0'
@@ -231,6 +236,10 @@ function Base-Path([string[]]$ExtraShimDirs = @()) {
 Add-Scenario -Name 'Healthy Node repo (Node 20 shim)' -FixtureDir $nodeHealthyFixture `
   -PathDirs (Base-Path $node20Shims) -ExpectExit 0 `
   -ExpectChecks @{ 'node.installed' = 'pass'; 'node.version' = 'pass'; 'node.package_manager' = 'pass'; 'env.variables' = 'pass' }
+
+Add-Scenario -Name 'Healthy non-git repo with no global git identity (CI-like)' -FixtureDir $nodeHealthyFixture `
+  -PathDirs (Base-Path $node20Shims) -EnvVars @{ GIT_CONFIG_GLOBAL = $emptyGitConfig } -ExpectExit 0 `
+  -ExpectChecks @{ 'git.user_config' = 'skip'; 'node.version' = 'pass' }
 
 Add-Scenario -Name 'Node version mismatch (.nvmrc 20, Node 18 shim)' -FixtureDir $nodeMismatchFixture `
   -PathDirs (Base-Path $node18Shims) -ExpectExit 2 `

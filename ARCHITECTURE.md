@@ -105,7 +105,7 @@ d:\Developer\dev-doctor\
 │   └── engine/
 │       └── runner.ts             # Core orchestrator executing checks & exit codes
 │
-└── tests/                        # Automated test suites (45 tests total)
+└── tests/                        # Automated test suites (46 tests total)
     ├── helpers/
     │   ├── cli-runner.ts         # Child process execution helper for real CLI tests
     │   └── sandbox.ts            # Temp filesystem sandbox manager for E2E tests
@@ -220,17 +220,17 @@ Dev Doctor maintains a two-tier testing methodology using **Vitest 3.2.7**:
 
 ```
 Total Test Suites: 8 passed (8)
-Total Tests:       45 passed (45)
-  - Unit Tests:    31 passed (31)
+Total Tests:       46 passed (46)
+  - Unit Tests:    32 passed (32)
   - E2E Tests:     14 passed (14)
 ```
 
-### A. Unit Test Coverage (31 tests):
+### A. Unit Test Coverage (32 tests):
 1. `tests/version-parser.test.ts` (8 tests): Major version normalization, LTS aliases (`lts/iron`, `lts/jod`), Java `1.8` legacy mapping, SemVer range satisfaction, `.nvmrc` parsing, `.tool-versions` parsing, `package.json` packageManager extraction, Gradle toolchains & Maven XML parsing.
 2. `tests/lockfile.test.ts` (2 tests): Single lockfile detection, multi-lockfile conflict detection (`package-lock.json` + `yarn.lock`).
 3. `tests/env-checker.test.ts` (2 tests): Placeholder pattern detection, missing/empty variable diagnosis without leaking values.
 4. `tests/redactor.test.ts` (3 tests): Windows and Unix home directory redaction, username/hostname redaction, JWT/AWS/GitHub secret redaction, adversarial database URI passwords, and query-string token redaction.
-5. `tests/checks.test.ts` (11 tests): Node installed check, Node version mismatch, Java missing check, JAVA_HOME check, Android SDK check, Git identity check, Docker daemon check, custom check runner, and untrusted repo shell execution security boundary.
+5. `tests/checks.test.ts` (12 tests): Node installed check, Node version mismatch, Java missing check, JAVA_HOME check, Android SDK check, Git identity applicability/check, Docker daemon check, custom check runner, and untrusted repo shell execution security boundary.
 6. `tests/fix-runner.test.ts` (2 tests): Dry-run mode verification, automated fix execution with audit logging.
 7. `tests/engine.test.ts` (3 tests): Exit code 0 (healthy), exit code 2 (failures), category filtering.
 

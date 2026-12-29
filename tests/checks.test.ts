@@ -182,6 +182,28 @@ describe('Diagnostic Checks with MockPlatformAdapter', () => {
   });
 
   describe('Git Checks', () => {
+    it('is only applicable inside a git repository', async () => {
+      const mock = new MockPlatformAdapter({
+        bins: { git: '/usr/bin/git' },
+      });
+      const nonGitCtx = createMockContext(mock, {
+        project: {
+          root: '/workspace',
+          isGitRepo: false,
+          hasNode: false,
+          hasJava: false,
+          hasAndroid: false,
+          hasDocker: false,
+          hasPython: false,
+          lockfiles: [],
+        },
+      });
+      const gitCtx = createMockContext(mock);
+
+      expect(await gitConfigCheck.isApplicable(nonGitCtx)).toBe(false);
+      expect(await gitConfigCheck.isApplicable(gitCtx)).toBe(true);
+    });
+
     it('warns when git user.name or user.email is missing', async () => {
       const mock = new MockPlatformAdapter({
         bins: { git: '/usr/bin/git' },
