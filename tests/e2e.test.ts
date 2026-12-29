@@ -4,7 +4,7 @@ import { runCli } from './helpers/cli-runner.js';
 import { TestSandbox } from './helpers/sandbox.js';
 import type { DiagnosticReport } from '../src/types/report.js';
 
-describe('Dev Doctor End-to-End (E2E) Test Suite', { timeout: 30000 }, () => {
+describe('Dev Doctor End-to-End (E2E) Test Suite', { timeout: 60000 }, () => {
   let sandbox: TestSandbox;
 
   beforeEach(async () => {

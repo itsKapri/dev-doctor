@@ -10,6 +10,7 @@ import { FixRunner } from './fix/runner.js';
 import { getPlatformAdapter } from './platform/adapter.js';
 import { ProjectDetector } from './project/detector.js';
 import { ConfigLoader } from './config/loader.js';
+import { VERSION } from './version.js';
 import type { DoctorOptions } from './types/context.js';
 
 const program = new Command();
@@ -17,7 +18,7 @@ const program = new Command();
 program
   .name('dev-doctor')
   .description('🩺 Cross-platform CLI that diagnoses why a repository won\'t run and guides fixes')
-  .version('1.0.0');
+  .version(VERSION);
 
 const runDoctor = async (options: DoctorOptions) => {
   try {

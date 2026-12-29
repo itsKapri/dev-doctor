@@ -12,7 +12,7 @@
 ## Critical Documentation Map for LLMs & AI Agents
 - [AGENTS.md](AGENTS.md): **Primary AI entry point** — ultra-dense system map, domain models, contracts, and extension recipes.
 - [ARCHITECTURE.md](ARCHITECTURE.md): Comprehensive system design, subsystem mechanics, sequence diagrams, and security boundaries.
-- [docs/CHECK_CATALOG.md](docs/CHECK_CATALOG.md): Complete index of all 18 built-in diagnostic checks with trigger rules, severity, and remediation steps.
+- [docs/CHECK_CATALOG.md](docs/CHECK_CATALOG.md): Complete index of all 17 built-in diagnostic checks with trigger rules, severity, and remediation steps.
 - [docs/DEVELOPER_GUIDE.md](docs/DEVELOPER_GUIDE.md): Developer workflows, testing patterns with MockPlatformAdapter, and debugging recipes.
 - [README.md](README.md): Human-oriented user guide, installation, and feature showcase.
 - [CONTRIBUTING.md](CONTRIBUTING.md): Contribution guidelines and code standards.

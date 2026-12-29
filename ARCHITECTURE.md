@@ -216,6 +216,7 @@ When `dev-doctor fix` is executed:
 Dev Doctor maintains a two-tier testing methodology using **Vitest 3.2.7**:
 1. **In-Memory Unit Test Suite (`tests/*.test.ts`)**: Uses `MockPlatformAdapter` to run 100% deterministically in ~2 seconds without touching the host filesystem or executing system commands.
 2. **End-to-End (E2E) Test Suite (`tests/e2e.test.ts`)**: Spawns the compiled CLI binary (`dist/cli.js`) in isolated temporary sandboxes (`TestSandbox` in `os.tmpdir()`) to verify real child-process execution, exit codes, file exports, and remediation workflows.
+3. **Sandbox Matrix (`scripts/sandbox-matrix.ps1`)**: On Windows, simulates broken developer machines (missing/wrong-version Node, Java, Docker, Python, Android SDK, conflicting lockfiles, untrusted `.doctorrc`) using isolated fixture repos and controlled `PATH` shims.
 
 ```
 Total Test Suites: 8 passed (8)
@@ -249,10 +250,10 @@ Total Tests:       45 passed (45)
 ## 4.1 AI-First Architecture & Token Optimization
 
 To make this repository optimal for collaboration with LLMs and AI coding assistants:
-- **[AGENTS.md](file:///d:/Developer/dev-doctor/AGENTS.md)**: Acts as the primary AI entry point. It condenses the entire repository's architecture, data contracts, and extension recipes into <200 lines, enabling an AI to gain full context with minimal token consumption.
-- **[llms.txt](file:///d:/Developer/dev-doctor/llms.txt)**: Implements the universal LLM discovery standard, indexing core capabilities and documentation paths.
-- **[docs/CHECK_CATALOG.md](file:///d:/Developer/dev-doctor/docs/CHECK_CATALOG.md)**: Machine-readable reference of all 18 diagnostic rules, eliminating the need for an AI to inspect individual check source files.
-- **[docs/DEVELOPER_GUIDE.md](file:///d:/Developer/dev-doctor/docs/DEVELOPER_GUIDE.md)**: Complete guide with mock patterns and debugging recipes.
+- **[AGENTS.md](AGENTS.md)**: Acts as the primary AI entry point. It condenses the entire repository's architecture, data contracts, and extension recipes into <200 lines, enabling an AI to gain full context with minimal token consumption.
+- **[llms.txt](llms.txt)**: Implements the universal LLM discovery standard, indexing core capabilities and documentation paths.
+- **[docs/CHECK_CATALOG.md](docs/CHECK_CATALOG.md)**: Machine-readable reference of all 17 diagnostic rules, eliminating the need for an AI to inspect individual check source files.
+- **[docs/DEVELOPER_GUIDE.md](docs/DEVELOPER_GUIDE.md)**: Complete guide with mock patterns and debugging recipes.
 
 ---
 
@@ -301,7 +302,7 @@ No changes have been made to your system.
 | `1` | **Warnings** | Non-blocking issues detected (e.g., missing author email, duplicate lockfiles). |
 | `2` | **Failures** | Blocker detected (e.g., Node version mismatch, missing `.env`, Docker stopped). |
 
-Continuous cross-platform validation is enforced via [GitHub Actions CI](file:///.github/workflows/ci.yml) matrix across **Windows, macOS, and Ubuntu** on Node 18, 20, and 22.
+Continuous cross-platform validation is enforced via [GitHub Actions CI](https://github.com/itsKapri/dev-doctor/actions/workflows/ci.yml) across **Windows, macOS, and Ubuntu** on Node 18, 20, and 22, running the full unit + E2E test suite on every push and pull request.
 
 ---
 

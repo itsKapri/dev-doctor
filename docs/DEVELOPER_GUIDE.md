@@ -33,6 +33,9 @@ npm run test:e2e
 
 # Run all tests (unit + E2E)
 npm run test:all
+
+# Windows only: run the sandbox scenario matrix (simulated broken machines via PATH shims)
+npm run test:sandbox
 ```
 
 ---

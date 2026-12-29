@@ -2,7 +2,7 @@
 
 > A cross-platform CLI that diagnoses why a repository won't run on a developer's machine, explains the root cause in plain language, and optionally guides automated fixes.
 
-[![Tests](https://img.shields.io/badge/tests-30%2F30%20passing-brightgreen)](file:///d:/Developer/dev-doctor/tests)
+[![Tests](https://img.shields.io/badge/tests-45%2F45%20passing-brightgreen)](https://github.com/itsKapri/dev-doctor/actions/workflows/ci.yml)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20WSL-blue)]()
 [![Node](https://img.shields.io/badge/node-%3E%3D18.0.0-green)]()
 [![License](https://img.shields.io/badge/license-MIT-purple)]()
@@ -29,13 +29,13 @@ New team members hit this during onboarding, and engineering teams lose hours to
 Run instantly in any repository without installing:
 
 ```bash
-npx dev-doctor
+npx --package @itskapri/dev-doctor dev-doctor
 ```
 
 Or install globally:
 
 ```bash
-npm install -g dev-doctor
+npm install -g @itskapri/dev-doctor
 # Then run anywhere:
 dev-doctor
 # or
@@ -148,7 +148,7 @@ Repositories can configure custom checks, ignore irrelevant checks, and define r
   Results:   ✔ 2 passed  •  ⚠ 0 warnings  •  ✖ 4 failures  •  ○ 7 skipped
   Total:     13 checks completed in 1.42s
 
-  👉 To automatically review and apply recommended fixes, run:  npx dev-doctor fix 
+  👉 To automatically review and apply recommended fixes, run:  npx @itskapri/dev-doctor fix 
 ╚═════════════════════════════════════════════════════════════════════════════╝
 ```
 
@@ -249,7 +249,7 @@ Place a `.doctorrc` or `doctor.config.json` in your repository root to configure
 You can also use Dev Doctor programmatically in Node.js / TypeScript:
 
 ```typescript
-import { DoctorEngine, TerminalRenderer, MarkdownRenderer } from 'dev-doctor';
+import { DoctorEngine, TerminalRenderer, MarkdownRenderer } from '@itskapri/dev-doctor';
 
 const engine = new DoctorEngine({ cwd: process.cwd() });
 const report = await engine.run();
@@ -267,17 +267,25 @@ if (report.exitCode !== 0) {
 
 ## 🧪 Testing
 
-Run the full cross-platform unit test suite (30 unit tests using mocked platform adapters):
-
 ```bash
+# Unit tests (31 tests using mocked platform adapters)
 npm test
+
+# End-to-End tests (builds the CLI and runs 14 real child-process tests)
+npm run test:e2e
+
+# Full suite (build + unit + E2E, 45 tests total)
+npm run test:all
+
+# Windows sandbox matrix (simulates broken machines using PATH shims)
+npm run test:sandbox
 ```
 
 ---
 
 ## 🤝 Contributing
 
-We welcome new checks! See [CONTRIBUTING.md](file:///d:/Developer/dev-doctor/CONTRIBUTING.md) for a guide on how to add a new check in 10 minutes.
+We welcome new checks! See [CONTRIBUTING.md](CONTRIBUTING.md) for a guide on how to add a new check in 10 minutes.
 
 ---
 

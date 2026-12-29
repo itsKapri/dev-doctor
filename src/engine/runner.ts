@@ -7,6 +7,7 @@ import { ProjectDetector } from '../project/detector.js';
 import { ConfigLoader } from '../config/loader.js';
 import { getAllChecks } from '../checks/index.js';
 import { Redactor } from '../report/redactor.js';
+import { VERSION } from '../version.js';
 
 export class DoctorEngine {
   private platform: PlatformAdapter;
@@ -125,7 +126,7 @@ export class DoctorEngine {
     const redactor = new Redactor(this.platform);
 
     const report: DiagnosticReport = {
-      version: '1.0.0',
+      version: VERSION,
       timestamp: new Date().toISOString(),
       system: {
         platform: this.platform.platform,

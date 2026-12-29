@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, master]
   pull_request:
-    branches: [main]
+    branches: [main, master]
 
 jobs:
   test:
@@ -29,11 +29,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Run unit test suite
-        run: npm test
+      - name: Run full test suite (build + unit + E2E)
+        run: npm run test:all
 
-      - name: Build bundle
-        run: npm run build
+      - name: Verify packed package contents
+        run: npm pack --dry-run
 
       - name: Verify CLI execution
         run: node ./dist/cli.js --help

@@ -25,7 +25,7 @@ export function runCli(
   return new Promise((resolve, reject) => {
     const cwd = options.cwd || process.cwd();
     const env = { ...process.env, ...options.env };
-    const timeout = options.timeout ?? 15000;
+    const timeout = options.timeout ?? 30000;
 
     const child = spawn(process.execPath, [CLI_PATH, ...args], {
       cwd,

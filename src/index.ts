@@ -12,6 +12,7 @@ export { ConfigLoader } from './config/loader.js';
 export { getPlatformAdapter, setPlatformAdapter } from './platform/adapter.js';
 export { MockPlatformAdapter } from './platform/mock.js';
 export { BUILTIN_CHECKS, getAllChecks } from './checks/index.js';
+export { VERSION } from './version.js';
 
 export type * from './types/check.js';
 export type * from './types/context.js';
