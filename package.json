@@ -23,11 +23,11 @@
     "build": "tsup",
     "dev": "tsup --watch",
     "start": "node ./dist/cli.js",
-    "test": "vitest run --exclude tests/e2e.test.ts",
+    "test": "vitest run tests --exclude tests/e2e.test.ts",
     "test:e2e": "npm run build && vitest run tests/e2e.test.ts",
-    "test:all": "npm run build && vitest run",
+    "test:all": "npm run build && vitest run tests",
     "test:sandbox": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/sandbox-matrix.ps1",
-    "test:watch": "vitest",
+    "test:watch": "vitest tests",
     "prepublishOnly": "npm run test:all"
   },
   "keywords": [
