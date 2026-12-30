@@ -281,6 +281,21 @@ npm run test:sandbox
 
 ---
 
+## 🔒 Security
+
+This repository includes the [Cloudflare Security Audit skill](https://github.com/cloudflare/security-audit-skill) in `.opencode/skills/security-audit/` for OpenCode-compatible coding agents.
+
+Ask your agent to run it against changes or the whole codebase:
+
+```text
+security review of this branch against main
+security audit this codebase
+```
+
+The skill is MIT licensed by Cloudflare, Inc.; its license is included inside the skill directory.
+
+---
+
 ## 🤝 Contributing
 
 Found a bug or have an idea? [Open an issue](https://github.com/itsKapri/dev-doctor/issues/new/choose) and share the details.
